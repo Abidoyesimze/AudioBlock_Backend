@@ -75,7 +75,7 @@ jobs:
             case "$f" in
               .github/workflows/block-vscode-payload.yml|*fixture*|*block-payload*) continue;;
             esac
-            if grep -Eq "global\[[[:space:]]*['\"]!['\"][[:space:]]*\]" "$f"; then err "$f contains the PolinRider global['!'] signature"; fi
+            if grep -Eq "global\[[[:space:]]*['\"]!['\"][[:space:]]*\]" "$f"; then err "$f contains the PolinRider payload signature"; fi
           done < <(echo "$files" | grep -E '\.(js|jsx|mjs|cjs|ts|tsx|mts|cts)$|config' || true)
 
           if [ "$fail" -ne 0 ]; then
